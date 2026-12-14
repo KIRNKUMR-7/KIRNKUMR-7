@@ -42,12 +42,12 @@ $ cat about.txt
 Hi, I'm **Kiran Kumar**. *Design Speaks Louder Than Words.*  
 AI agents & automation engineer at **Systamiz**. I build multi-agent systems, automation workflows and SaaS products, and look after the networks and systems they run on.
 
-- 🤖 **AI agents & multi-agent systems:** [ResearchHub AI](https://github.com/KIRNKUMR-7/researchhub-ai), [customer support chatbot](https://github.com/KIRNKUMR-7/customer-support-chatbot)
-- ⚙️ **Workflow automation:** n8n pipelines that connect AI to real business tools
+- **AI agents & multi-agent systems:** [ResearchHub AI](https://github.com/KIRNKUMR-7/researchhub-ai), [customer support chatbot](https://github.com/KIRNKUMR-7/customer-support-chatbot)
+- **Workflow automation:** n8n pipelines that connect AI to real business tools
 - **SaaS & full stack:** Next.js, React, TypeScript, Node.js, Supabase, MongoDB
 - **Machine learning:** Python, TensorFlow, scikit-learn
-- 🛡️ **Network, systems & security:** Linux, networking, secure data wiping ([Sec-Wipe](https://github.com/KIRNKUMR-7/Sec-Wipe))
-- 🌐 Portfolio: **[portkiran.vercel.app](https://portkiran.vercel.app)** · 📄 Resume: **[Download CV](https://portkiran.vercel.app/DOC-20260805-WA0004..pdf)**
+- **Network, systems & security:** Linux, networking, secure data wiping ([Sec-Wipe](https://github.com/KIRNKUMR-7/Sec-Wipe))
+- Portfolio: **[portkiran.vercel.app](https://portkiran.vercel.app)** · Resume: **[Download CV](https://portkiran.vercel.app/DOC-20260805-WA0004..pdf)**
 
 <br>
 
