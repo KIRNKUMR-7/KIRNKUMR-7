@@ -44,8 +44,8 @@ AI agents & automation engineer at **Systamiz**. I build multi-agent systems, au
 
 - 🤖 **AI agents & multi-agent systems:** [ResearchHub AI](https://github.com/KIRNKUMR-7/researchhub-ai), [customer support chatbot](https://github.com/KIRNKUMR-7/customer-support-chatbot)
 - ⚙️ **Workflow automation:** n8n pipelines that connect AI to real business tools
-- 🧩 **SaaS & full stack:** Next.js, React, TypeScript, Node.js, Supabase, MongoDB ([AI-GPS](https://github.com/KIRNKUMR-7/AI-GPS), [Plot Guardian](https://github.com/KIRNKUMR-7/plot-guardian), [3D Academic Portal](https://github.com/KIRNKUMR-7/3d-student-academic-results-portal))
-- 📊 **Machine learning:** Python, TensorFlow, scikit-learn ([Heart Attack Prediction](https://github.com/KIRNKUMR-7/Heart-Attack-Prediction), [Digit Detector](https://github.com/KIRNKUMR-7/Digit-Detector), [Mileage Prediction](https://github.com/KIRNKUMR-7/Mileage-Prediction))
+- **SaaS & full stack:** Next.js, React, TypeScript, Node.js, Supabase, MongoDB
+- **Machine learning:** Python, TensorFlow, scikit-learn
 - 🛡️ **Network, systems & security:** Linux, networking, secure data wiping ([Sec-Wipe](https://github.com/KIRNKUMR-7/Sec-Wipe))
 - 🌐 Portfolio: **[portkiran.vercel.app](https://portkiran.vercel.app)** · 📄 Resume: **[Download CV](https://portkiran.vercel.app/DOC-20260805-WA0004..pdf)**
 
