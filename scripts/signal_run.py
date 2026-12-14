@@ -583,7 +583,7 @@ def main(argv=None):
     p.add_argument("--editorial", type=Path, help="also write the editorial header here")
     p.add_argument("--photo", type=Path, default=Path("assets/hero-photo.jpg"),
                    help="black-and-white photo for the editorial header")
-    p.add_argument("--role", default="AI Agent|Engineer",
+    p.add_argument("--role", default="Creative|Developer",
                    help="editorial role, two lines split by |")
     args = p.parse_args(argv)
 

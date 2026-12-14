@@ -3,7 +3,7 @@
 <!-- HEADER - editorial hero: black-and-white photo (assets/hero-photo.jpg), name,
      role and a scrolling language ticker. Regenerated daily by
      scripts/signal_run.py --editorial via radar.yml. -->
-<img src="assets/hero-editorial.svg" width="100%" alt="Hi, I'm Kiran Kumar, AI Agent Engineer">
+<img src="assets/hero-editorial.svg" width="100%" alt="Hi, I'm Kiran Kumar, Creative Developer">
 
 <br>
 

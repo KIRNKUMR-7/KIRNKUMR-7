@@ -67,7 +67,7 @@ jobs:
             --tags "AI Agents,Automation,Multi-Agent Systems,SaaS,Network & Systems" \
             --editorial assets/hero-editorial.svg \
             --photo assets/hero-photo.jpg \
-            --role "AI Agent|Engineer"
+            --role "Creative|Developer"
 
       - name: Commit if changed
         run: |
