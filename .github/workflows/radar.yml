@@ -62,12 +62,17 @@ jobs:
         run: |
           python scripts/signal_run.py \
             --user "${{ github.repository_owner }}" \
-            -o assets/signal-run.svg
+            -o assets/signal-run.svg \
+            --hero assets/hero.svg \
+            --tags "AI Agents,Automation,Multi-Agent Systems,SaaS,Network & Systems" \
+            --editorial assets/hero-editorial.svg \
+            --photo assets/hero-photo.jpg \
+            --role "AI Agent|Engineer"
 
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/radar-*.svg assets/card-*.svg assets/signal-run.svg
+          git add assets/radar-*.svg assets/card-*.svg assets/signal-run.svg assets/hero.svg assets/hero-editorial.svg
           git diff --staged --quiet || git commit -m "chore: refresh charts and cards"
           git push
