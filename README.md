@@ -138,25 +138,25 @@ $ ls ~/work --private
 
 A good share of my repositories are private, and that's where most of my real work lives. It's company and client work for **Systamiz**, built for real businesses and real users, so the code can't be public. Here's what's in there, written up from the commit history:
 
-**Wellness app for Android** · 91 commits · *React, TypeScript, Capacitor, Supabase*  
+**OmniBeing app for Android** · 91 commits · *React, TypeScript, Capacitor, Supabase*  
 A habit and health tracker released on Google Play. Sleep, meal plans, fasting, water and exercise targets, streaks, points and a leaderboard, plus an evening reminder that pushes back against cravings. Includes a doctor login and an admin roster of who logged today, PKCE sign-in, an encrypted secrets vault and unit tests.
 
-**Wellness clinic platform** · 100+ commits · *Next.js, TypeScript, Supabase*  
-Website, bookings and a paid membership for a clinic, with consultations, services and a library of wellness guides in English and Tamil. The guides open in a protected reader with watermarks and screenshot deterrence on mobile.
+**Omega Clinic and Omni Being** · 100+ commits · *Next.js, TypeScript, Supabase*  
+Two sites from one codebase: Omega Clinic, a homoeopathy and alternative medicine clinic in Salem, and Omni Being, its yoga and wellness brand. Bookings and a paid membership, with consultations, services and a library of wellness guides in English and Tamil. The guides open in a protected reader with watermarks and screenshot deterrence on mobile.
 
-**Online pickle store** · 84 commits · *React, Vite, TypeScript, Supabase, Razorpay*  
-A full e-commerce site with Google sign-in, cart, Razorpay checkout, delivery zones with weight-based shipping, combo offers, order emails and WhatsApp alerts, and an admin dashboard secured with row-level security.
+**Pickle World** · 84 commits · *React, Vite, TypeScript, Supabase, Razorpay*  
+An online store for handmade pickles, with Google sign-in, cart, Razorpay checkout, delivery zones with weight-based shipping, combo offers, order emails and WhatsApp alerts, and an admin dashboard secured with row-level security.
 
-**Hospital website and appointment booking** · 28 commits · *JavaScript, Supabase, Resend*  
-Doctors, services and a gallery for a women's and children's hospital, with hourly appointment slots, email confirmations, a morning summary email, and an admin page protected by authenticator codes. Includes local SEO and clinic schema markup.
+**Chitra Women's Care** · 28 commits · *JavaScript, Supabase, Resend*  
+Website and appointment booking for a maternity and women's hospital in Salem: doctors, services and a gallery, with hourly appointment slots, email confirmations, a morning summary email, and an admin page protected by authenticator codes. Includes local SEO and clinic schema markup.
 
-**Motorbike spares catalogue** · 21 commits · *Next.js, TypeScript, Tailwind, Zustand*  
-A product catalogue and cart for a spare parts shop, with categories, a WhatsApp ordering button, map pinning and a contact form sent through Resend.
+**Unique KTM Spares** · 21 commits · *Next.js, TypeScript, Tailwind, Zustand*  
+A catalogue and cart for a KTM motorcycle spare parts shop, with categories, a WhatsApp ordering button, map pinning and a contact form sent through Resend.
 
 **Document comparison with AI** · 8 commits · *Python, Flask, Gemini*  
 Upload two Excel, Word or PDF files and get the differences explained by Gemini. Deployed on Render.
 
-Along with these: a second hospital site in React and Vite, and my own portfolio.
+Along with these: the website for Nathan Super Speciality Hospital in Salem (React and Vite), and my own portfolio.
 
 The code stays closed, but I'm glad to walk through the architecture, the trade-offs and what each project achieved. Reach me on [LinkedIn](https://linkedin.com/in/kirn-kumr) or by [email](mailto:kirankumar.devtech@gmail.com).
 
