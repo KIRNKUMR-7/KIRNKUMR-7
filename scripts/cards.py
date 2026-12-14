@@ -115,6 +115,28 @@ query($login:String!){
 """
 
 
+REPO_COUNT_QUERY = """
+query($login:String!){
+  user(login:$login){ repositories(ownerAffiliations: OWNER){ totalCount } }
+}
+"""
+
+
+def repo_total(user: str, token: str | None, public: int) -> int:
+    """All repos the user owns, private ones included, as the profile tab counts
+    them. Private repos are only visible to a token of the account owner
+    (METRICS_TOKEN); otherwise this is the public count."""
+    if not token:
+        return public
+    try:
+        data = graphql(REPO_COUNT_QUERY, {"login": user}, token)
+        total = data["data"]["user"]["repositories"]["totalCount"]
+    except (urllib.error.HTTPError, KeyError, TypeError) as e:
+        print(f"  repo total unavailable ({e}), using public count", file=sys.stderr)
+        return public
+    return max(total, public)
+
+
 def fetch_contributions(user: str, token: str | None):
     """Return (total, current_streak, longest_streak) or None without a token."""
     if not token:
@@ -309,7 +331,7 @@ def main(argv=None):
     stars = sum(r["stargazers_count"] for r in owned)
 
     tiles = [("Total stars", f"{stars:,}"),
-             ("Public repos", f"{user['public_repos']:,}"),
+             ("Repositories", f"{repo_total(args.user, token, user['public_repos']):,}"),
              ("Followers", f"{user['followers']:,}")]
 
     contrib = fetch_contributions(args.user, token)

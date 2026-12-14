@@ -36,7 +36,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cards import LANG_COLOR, UA, esc, graphql, rest  # noqa: E402
+from cards import LANG_COLOR, UA, esc, graphql, repo_total, rest  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 # palette
@@ -602,7 +602,7 @@ def main(argv=None):
     langs = languages(args.user, token)
     stats = [
         ("Level", f"{dt.date.today().year}"),
-        ("Repositories", f"{user['public_repos']}"),
+        ("Repositories", f"{repo_total(args.user, token, user['public_repos'])}"),
         ("Best streak", f"{best_streak(days)} days"),
         ("Languages", f"{len(langs)}"),
     ]
