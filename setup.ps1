@@ -60,11 +60,13 @@ if ($Name) {
 
 Write-Host "`n[2/3] drawing the skill radar" -ForegroundColor Cyan
 python (Join-Path $root 'scripts\radar.py') --data (Join-Path $root 'assets\skills.json') -o (Join-Path $root 'assets\radar')
+if ($LASTEXITCODE -ne 0) { throw 'radar.py failed (is Python installed and on PATH?)' }
 
 if ($Username) {
     Write-Host "      drawing the language radar from the GitHub API" -ForegroundColor Cyan
     try {
         python (Join-Path $root 'scripts\radar.py') --github $Username -o (Join-Path $root 'assets\radar-langs') --values
+        if ($LASTEXITCODE -ne 0) { throw "radar.py exited with $LASTEXITCODE" }
     } catch {
         Write-Warning "language radar skipped: $_"
     }
@@ -84,6 +86,7 @@ if ($Image) {
     if ($Animate) { $dotArgs += '--animate' }
     if ($Invert)  { $dotArgs += '--invert' }
     python @dotArgs
+    if ($LASTEXITCODE -ne 0) { throw 'dotify.py failed' }
 } else {
     Write-Host "`n[3/3] no -Image given, skipping the portrait" -ForegroundColor DarkGray
 }

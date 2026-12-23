@@ -263,7 +263,8 @@ def render(title, axes, theme: str, size: int, rings: int, show_values: bool,
 
 
 def esc(s: str) -> str:
-    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
 
 
 # --------------------------------------------------------------------------- #

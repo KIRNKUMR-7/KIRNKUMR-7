@@ -37,15 +37,20 @@ select **Read and write permissions** → Save.
 
 Without this the Radar and Snake workflows fail on push.
 
-## 4. Add the metrics token
+## 4. Add the tokens
 
 `lowlighter/metrics` needs its own token — the built-in `GITHUB_TOKEN` can't read profile data.
 
 1. https://github.com/settings/tokens → **Generate new token (classic)**
-2. Scopes: **`read:user`** (add **`repo`** too if you want private repos counted)
-3. Expiry: whatever you're happy re-doing later
+2. Scopes: **`read:user`** only. Do not add `repo`: it gives full read and write access to every
+   private repo, and this token is handed to a third-party action.
+3. Expiry: set one, 90 days or less
 4. Copy it, then repo → **Settings** → **Secrets and variables** → **Actions** →
    **New repository secret** → name it **`METRICS_TOKEN`**, paste the value
+
+To count private repos on the cards, add a second secret, **`CARDS_TOKEN`**. Only the scripts in this
+repo see it. Make it a **fine-grained** token with access to **All repositories** and the single
+repository permission **Metadata: Read-only**. Without it the cards fall back to `METRICS_TOKEN`.
 
 ## 5. Kick off the workflows
 
@@ -54,12 +59,12 @@ Repo → **Actions** tab → enable workflows if prompted, then run each one via
 
 | workflow | produces | lands in |
 |---|---|---|
-| **Metrics** | 3D isometric calendar, language mix, achievements | `assets/metrics.*.svg` on `main` |
+| **Metrics** | 3D isometric calendar, language mix | `assets/metrics.*.svg` on `main` |
 | **Snake** | snake eating your contribution graph | the `output` branch |
 | **Charts and cards** | both spider charts, stat card, repo cards | `assets/radar*.svg`, `assets/card-*.svg` on `main` |
 
 First run takes a couple of minutes. After that they're on a schedule (metrics every 6h,
-snake every 12h, radar daily).
+charts and cards daily). Snake only runs by hand, since the README no longer shows it.
 
 > The snake images are referenced from the `output` branch via `raw.githubusercontent.com`,
 > so they'll 404 until the Snake workflow has run once. That's expected.
@@ -131,7 +136,7 @@ was set up they were returning 503, 402 (quota exhausted) and intermittent timeo
 respectively. A file in your repo has none of those failure modes.
 
 ```powershell
-python scripts\cards.py --user gargibhardwaj24 --out assets
+python scripts\cards.py --user KIRNKUMR-7 --out assets
 ```
 
 - **Which repos get a card** is `assets/projects.json`. Stars, forks and language are

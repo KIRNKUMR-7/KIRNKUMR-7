@@ -153,7 +153,7 @@ def avatar_data_uri(user, size=96):
         with urllib.request.urlopen(req, timeout=30) as r:
             mime = r.headers.get_content_type() or "image/png"
             return f"data:{mime};base64," + base64.b64encode(r.read()).decode()
-    except (urllib.error.URLError, TimeoutError) as e:
+    except OSError as e:  # URLError and timeouts included
         print(f"  avatar unavailable ({e}), using initial", file=sys.stderr)
         return None
 
@@ -593,7 +593,7 @@ def main(argv=None):
     if token:
         try:
             days = calendar_graphql(args.user, token)
-        except (urllib.error.HTTPError, RuntimeError) as e:
+        except (OSError, RuntimeError, KeyError, TypeError) as e:
             print(f"  graphql calendar failed ({e}), using public page", file=sys.stderr)
     if days is None:
         days = calendar_public(args.user)

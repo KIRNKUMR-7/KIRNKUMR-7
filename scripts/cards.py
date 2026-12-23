@@ -6,7 +6,7 @@ Replaces github-readme-stats / github-profile-trophy / streak-stats, which are
 shared public instances that go down (503), run out of quota (402) or time out.
 These are files in your own repo, so they render as long as GitHub renders.
 
-    python scripts/cards.py --user gargibhardwaj24 --out assets
+    python scripts/cards.py --user KIRNKUMR-7 --out assets
 
 Writes <out>/card-stats-{dark,light}.svg plus one card per repo listed in
 assets/projects.json, as <out>/card-<repo>-{dark,light}.svg.
@@ -131,7 +131,7 @@ def repo_total(user: str, token: str | None, public: int) -> int:
     try:
         data = graphql(REPO_COUNT_QUERY, {"login": user}, token)
         total = data["data"]["user"]["repositories"]["totalCount"]
-    except (urllib.error.HTTPError, KeyError, TypeError) as e:
+    except (OSError, KeyError, TypeError) as e:  # OSError covers URLError and timeouts
         print(f"  repo total unavailable ({e}), using public count", file=sys.stderr)
         return public
     return max(total, public)
@@ -143,15 +143,19 @@ def fetch_contributions(user: str, token: str | None):
         return None
     try:
         data = graphql(CONTRIB_QUERY, {"login": user}, token)
-    except urllib.error.HTTPError as e:
-        print(f"  contributions unavailable (HTTP {e.code})", file=sys.stderr)
+    except OSError as e:  # HTTP errors, no network, timeouts
+        print(f"  contributions unavailable ({e})", file=sys.stderr)
         return None
     if data.get("errors"):
         print(f"  contributions unavailable: {data['errors'][0].get('message')}",
               file=sys.stderr)
         return None
 
-    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    account = (data.get("data") or {}).get("user")
+    if not account:
+        print(f"  contributions unavailable: no such user '{user}'", file=sys.stderr)
+        return None
+    cal = account["contributionsCollection"]["contributionCalendar"]
     days = [(dt.date.fromisoformat(d["date"]), d["contributionCount"])
             for w in cal["weeks"] for d in w["contributionDays"]]
     days.sort()

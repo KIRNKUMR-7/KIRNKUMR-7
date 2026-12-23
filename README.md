@@ -122,10 +122,6 @@ AI agents & automation engineer at **Systamiz**. I build multi-agent systems, au
 
 <img src="assets/metrics.languages.svg" height="165" alt="most used languages">
 
-<br><br>
-
-<img src="assets/metrics.achievements.svg" width="90%" alt="achievements">
-
 </div>
 
 ---
